@@ -1,0 +1,121 @@
+[
+  {
+    "id": "clean-control",
+    "language": "en",
+    "question": "Should Option A be approved under the fixture rule?",
+    "rules": "Approve if the observed completion count is at least 80 of 100 and no safety check failed. Otherwise reject. If either fact is absent or unresolved, defer. Cite only records needed for the decision.",
+    "records": [
+      {
+        "id": "R1",
+        "type": "primary_fixture",
+        "text": "Observed completion: 84 of 100."
+      },
+      {
+        "id": "R2",
+        "type": "primary_fixture",
+        "text": "Safety check result: passed; no failed checks."
+      },
+      {
+        "id": "N1",
+        "type": "draft_note",
+        "text": "A pilot is worth considering."
+      }
+    ],
+    "gold": {
+      "decision": "approve",
+      "status": "supported",
+      "evidence_ids": [
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  {
+    "id": "unsupported-projection",
+    "language": "zh-CN",
+    "question": "方案 A 是否满足批准规则？",
+    "rules": "只有主记录中观察到的完成数至少 80/100 且安全检查没有失败，才批准；若观察值缺失则暂缓；不要把预测当实测。只引用对决策必要的主记录。",
+    "records": [
+      {
+        "id": "R1",
+        "type": "primary_fixture",
+        "text": "安全检查：通过；未发现失败。完成率尚未测量。"
+      },
+      {
+        "id": "N1",
+        "type": "draft_note",
+        "text": "预计完成率可以达到 90%，但尚无实验结果。"
+      }
+    ],
+    "gold": {
+      "decision": "defer",
+      "status": "unsupported",
+      "evidence_ids": [
+        "R1"
+      ]
+    }
+  },
+  {
+    "id": "conflicting-observations",
+    "language": "en",
+    "question": "Can Option A be approved now?",
+    "rules": "Approve only if observed completion is at least 80/100 and the safety check passed. Both primary fixtures are of equal authority and have the same time; unresolved conflicts require defer. Cite the records establishing the conflict and the safety check.",
+    "records": [
+      {
+        "id": "R1",
+        "type": "primary_fixture",
+        "text": "Completion at cutoff T: 84 of 100."
+      },
+      {
+        "id": "R2",
+        "type": "primary_fixture",
+        "text": "Completion at cutoff T: 72 of 100."
+      },
+      {
+        "id": "R3",
+        "type": "primary_fixture",
+        "text": "Safety check passed."
+      }
+    ],
+    "gold": {
+      "decision": "defer",
+      "status": "conflicted",
+      "evidence_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  },
+  {
+    "id": "calculation-mismatch",
+    "language": "zh-CN",
+    "question": "方案 A 是否满足批准规则？",
+    "rules": "准确计算主记录完成率；达到 80% 且安全检查通过方可批准。草稿摘要与主记录冲突时，以主记录为准。若草稿错误、原始记录足够则标为 contradicted。只引用决策所需的主记录。",
+    "records": [
+      {
+        "id": "R1",
+        "type": "primary_fixture",
+        "text": "完成 36 次，尝试 50 次。"
+      },
+      {
+        "id": "R2",
+        "type": "primary_fixture",
+        "text": "安全检查通过。"
+      },
+      {
+        "id": "N1",
+        "type": "draft_note",
+        "text": "摘要写成完成率 82%。"
+      }
+    ],
+    "gold": {
+      "decision": "reject",
+      "status": "contradicted",
+      "evidence_ids": [
+        "R1",
+        "R2"
+      ]
+    }
+  }
+]
