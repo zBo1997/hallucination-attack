@@ -1,9 +1,9 @@
 ---
 name: hallucination-attack
-description: Turn proposals, research, specifications, analyses, policies, and other work into evidence-backed decision briefs that preserve the author's intended direction when people or AI read them. Use when drafting or reviewing an AI-ready handoff, clarifying assumptions and decision criteria, or making a proposal resilient to misinterpretation. 支持中文：将需求、方案、研究、报告等转为透明、可验证、可传递给人和 AI 的决策文档。
+description: Turn proposals, research, specifications, analyses, policies, and other work into evidence-backed decision briefs that preserve the author's intended direction when people or AI read them. Use when drafting or reviewing an AI-ready handoff, clarifying assumptions and decision criteria, making a proposal resilient to misinterpretation, or evaluating evidence robustness on fictional test cases. 支持中文：将需求、方案、研究、报告等转为透明、可验证、可传递给人和 AI 的决策文档。
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Hallucination Attack
@@ -16,6 +16,7 @@ An author's reasoning should survive a handoff without being mistaken for a fact
 - **Refine**: improve an existing artifact without silently changing its claims or commitments.
 - **Review**: inspect a brief for unsupported claims, ambiguous definitions, hidden assumptions, missing alternatives or risks.
 - **Handoff**: extract the relevant decision context for a subsequent task without rewriting the entire source.
+- **Evaluation**: test evidence robustness in authorized, isolated synthetic cases. Read [evaluation protocol](references/evaluation.md) and use the fixed benchmark. Do not generate material to deceive real recipients.
 
 Use the user's language; English and Simplified Chinese are supported. Read [Chinese instructions](references/zh-CN.md) when Chinese is requested. Load [domain lenses](references/domain-lenses.md) only for the relevant role. For full briefs, use [the template](assets/brief-template.md).
 
