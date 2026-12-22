@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hallucination Attack"
+  short_description: "Evidence-backed decision briefs for people and AI"
+  default_prompt: "Create an evidence-backed decision brief from my goals and source materials, with explicit preferences, trade-offs and open questions."
