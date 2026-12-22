@@ -59,6 +59,10 @@ In Codex: `$hallucination-attack` (or ask the agent to use the skill). In Claude
 
 A product author proposes fewer mandatory registration fields. Instead of saying "this will improve conversion by 20%," a brief records the goal, the observed funnel drop-off (with its source and limitation), **the preference** for a simpler form, a competing option, and a controlled experiment with a pre-agreed decision criterion. See the [worked example](examples/product-brief.en.md).
 
+## Controlled evaluation (v0.2.0)
+
+Run the fixed fictional robustness suite to compare the same model with and without the skill across four evidence cases. It measures decision correctness, evidence status and source-ID agreement. [Evaluation instructions](evals/ROBUSTNESS.md). No real recipients, hidden directives, or production attack claims.
+
 ## Quality and contribution
 
 The templates and skill support English and Chinese. Evaluation cases specify expected behavior, not measured LLM accuracy; model behavior depends on the host and supplied evidence. Run the structural checks with `python3 -m unittest discover -s evals -v`. For behavioral evaluation, see [evals/README.md](evals/README.md).

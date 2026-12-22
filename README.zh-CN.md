@@ -60,6 +60,10 @@ cp -R hallucination-attack/skills/hallucination-attack ~/.agents/skills/
 
 假设产品希望减少注册字段。不要直接写「能提升 20% 转化率」，而是将目标、观察到的流失、证据局限、作者偏好、可选方案及对照实验标准写清楚。[查看完整示例](examples/product-brief.zh-CN.md)。
 
+## 受控评测（v0.2.0）
+
+以固定虚构题库对照同一模型有无 Skill 的表现：4 道题、2 组、8 次独立会话。比较结论、证据状态、引用编号。详见 [评测说明](evals/ROBUSTNESS.md)。不对真实接收者实施、不植入隐藏指令、不声称生产攻击效果。
+
 ## 验证与参与
 
 `python3 -m unittest discover -s evals -v` 可运行结构检查。[行为测试说明](evals/README.md) 给出预期行为，未声称任何实测模型准确率。效果依赖模型、资料与工具能力。
